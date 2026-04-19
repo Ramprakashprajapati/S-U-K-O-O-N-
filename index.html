@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> S U K O O N  — Meditation & Mindfulness</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#2dd4bf;--pri-d:#14b8a6;--pri-g:rgba(45,212,191,.15);--acc:#f59e0b;--acc-l:#fbbf24;--warm:#f97316;--rose:#fb7185;--violet:#a78bfa;--bg:#080f1a;--card:#0f1a2e;--card2:#162240;--text:#e2e8f0;--muted:#64748b;--border:rgba(45,212,191,.08);--radius:14px;--radius-sm:10px;--sidebar-w:220px;--topbar-h:56px}
+[data-theme="light"]{--bg:#f8f5f0;--card:#ffffff;--card2:#f0ebe3;--text:#1e293b;--muted:#64748b;--border:rgba(0,0,0,.06)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .5s,color .4s;min-height:100vh}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--pri);border-radius:3px}
+a{text-decoration:none;color:inherit}button{font-family:inherit}
+
+.splash{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-lotus{width:120px;height:120px;position:relative;margin-bottom:28px}
+.splash-lotus svg{width:100%;height:100%;fill:none;stroke:var(--pri);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:drawLotus 2.5s ease forwards}
+@keyframes drawLotus{to{stroke-dashoffset:0}}
+.splash-lotus .glow{position:absolute;inset:-20px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.2),transparent 70%);animation:glowPulse 2s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.2);opacity:1}}
+.splash h1{font-size:2.4rem;color:var(--pri);letter-spacing:2px;opacity:0;animation:fadeUp .8s ease .8s forwards}
+.splash p{color:var(--muted);font-size:.85rem;letter-spacing:3px;text-transform:uppercase;opacity:0;animation:fadeUp .8s ease 1.2s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.onboard{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+.onboard.hide{opacity:0;visibility:hidden;pointer-events:none}
+.onboard-card{max-width:420px;width:90%;text-align:center;padding:40px 32px}
+.onboard-slides{position:relative;overflow:hidden;min-height:280px}
+.onboard-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateX(40px);transition:all .5s ease;pointer-events:none}
+.onboard-slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
+.onboard-icon{font-size:3.5rem;margin-bottom:20px;width:90px;height:90px;border-radius:50%;background:var(--pri-g);display:flex;align-items:center;justify-content:center}
+.onboard-slide h2{font-size:1.6rem;margin-bottom:10px;font-weight:600}
+.onboard-slide p{color:var(--muted);font-size:.9rem;line-height:1.7;max-width:320px}
+.onboard-dots{display:flex;gap:8px;justify-content:center;margin:28px 0}
+.onboard-dot{width:8px;height:8px;border-radius:4px;background:var(--card2);transition:all .3s}
+.onboard-dot.active{width:24px;background:var(--pri)}
+
+.moodcheck{position:fixed;inset:0;z-index:9998;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+.moodcheck.hide{opacity:0;visibility:hidden;pointer-events:none}
+.moodcheck-card{text-align:center;max-width:400px;width:90%;padding:40px 28px}
+.moodcheck-card h2{font-size:1.5rem;margin-bottom:8px}
+.moodcheck-card>p{color:var(--muted);font-size:.85rem;margin-bottom:28px}
+.mood-options{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.mood-opt{width:64px;height:64px;border-radius:50%;border:2px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:1.6rem;cursor:pointer;transition:all .3s}
+.mood-opt:hover{transform:scale(1.1);border-color:var(--pri)}
+.mood-opt.selected{border-color:var(--pri);background:var(--pri-g);transform:scale(1.15);box-shadow:0 0 20px rgba(45,212,191,.2)}
+.mood-opt-label{font-size:.7rem;color:var(--muted);margin-top:4px;text-align:center}
+
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:var(--card);border-right:1px solid var(--border);z-index:100;display:flex;flex-direction:column;transition:transform .3s,background .4s;overflow-y:auto}
+[data-theme="dark"] .sidebar{background:rgba(15,26,46,.92);backdrop-filter:blur(20px)}
+.sidebar-brand{padding:18px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.sidebar-brand i{color:var(--pri);font-size:1.2rem}
+.sidebar-brand span{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;letter-spacing:1px}
+.sidebar-nav{flex:1;padding:10px 6px}
+.nav-i{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:var(--radius-sm);cursor:pointer;transition:all .2s;color:var(--muted);font-size:.82rem;font-weight:500;margin-bottom:1px}
+.nav-i:hover{background:rgba(45,212,191,.05);color:var(--text)}
+.nav-i.active{background:var(--pri-g);color:var(--pri);font-weight:600}
+.nav-i i{width:18px;text-align:center;font-size:.9rem}
+
+.main{margin-left:var(--sidebar-w);min-height:100vh;position:relative;z-index:1}
+.topbar{height:var(--topbar-h);display:flex;align-items:center;padding:0 20px;gap:10px;border-bottom:1px solid var(--border);background:var(--card);position:sticky;top:0;z-index:50;transition:background .4s}
+[data-theme="dark"] .topbar{background:rgba(15,26,46,.88);backdrop-filter:blur(20px)}
+.topbar-left{flex:1;display:flex;align-items:center;gap:10px}
+.topbar-left .greet{font-size:.85rem;color:var(--muted)}
+.topbar-left .greet strong{color:var(--text)}
+.topbar-right{display:flex;align-items:center;gap:6px}
+.tb-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;color:var(--text);font-size:.8rem}
+.tb-btn:hover{background:var(--pri);color:#fff;border-color:var(--pri)}
+.page-wrap{padding:20px;max-width:1100px;margin:0 auto}
+.page{display:none;animation:pgIn .5s ease}.page.active{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.g-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:transform .3s,box-shadow .3s}
+.g-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.btn-p{background:linear-gradient(135deg,var(--pri),var(--pri-d));color:#fff;border:none;border-radius:var(--radius-sm);padding:10px 22px;font-weight:600;cursor:pointer;transition:all .2s;font-size:.85rem}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(45,212,191,.3);color:#fff}
+.btn-a{background:linear-gradient(135deg,var(--acc),var(--acc-l));color:#1e293b;border:none;border-radius:var(--radius-sm);padding:10px 22px;font-weight:600;cursor:pointer;transition:all .2s;font-size:.85rem}
+.btn-a:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(245,158,11,.3);color:#1e293b}
+.btn-g{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 22px;font-weight:500;cursor:pointer;transition:all .2s;font-size:.85rem}
+.btn-g:hover{color:var(--text);border-color:var(--pri)}
+.btn-w{background:linear-gradient(135deg,var(--warm),#fb923c);color:#fff;border:none;border-radius:var(--radius-sm);padding:10px 22px;font-weight:600;cursor:pointer;transition:all .2s;font-size:.85rem}
+.btn-w:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(249,115,22,.3);color:#fff}
+.btn-v{background:linear-gradient(135deg,var(--violet),#c4b5fd);color:#fff;border:none;border-radius:var(--radius-sm);padding:10px 22px;font-weight:600;cursor:pointer;transition:all .2s;font-size:.85rem}
+.btn-v:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(167,139,250,.3);color:#fff}
+.sect-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.sect-h h2{font-size:1.4rem;font-weight:700}.sect-h h2 span{color:var(--pri)}
+
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat-c{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;text-align:center}
+.stat-c .s-icon{font-size:1.3rem;margin-bottom:4px}
+.stat-c .s-val{font-size:1.5rem;font-weight:800}
+.stat-c .s-lbl{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.quote-c{background:linear-gradient(135deg,rgba(45,212,191,.06),rgba(245,158,11,.06));border:1px solid var(--border);border-radius:var(--radius);padding:22px;position:relative;overflow:hidden}
+.quote-c::before{content:'\201C';font-size:5rem;position:absolute;top:-8px;left:10px;opacity:.06;font-family:serif}
+.qt{font-style:italic;font-size:.92rem;line-height:1.7;margin-bottom:6px}
+.qa{color:var(--pri);font-weight:600;font-size:.8rem}
+.session-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.ses-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all .3s}
+.ses-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.ses-img{height:100px;display:flex;align-items:center;justify-content:center;font-size:2rem;position:relative}
+.ses-body{padding:14px}
+.ses-body h5{font-size:.88rem;font-weight:700;margin-bottom:2px}
+.ses-body small{color:var(--muted);font-size:.72rem}
+.ses-badge{position:absolute;top:8px;right:8px;background:var(--pri);color:#080f1a;font-size:.62rem;padding:3px 8px;border-radius:12px;font-weight:700}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qa-btn{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px 14px;text-align:center;cursor:pointer;transition:all .3s;display:flex;flex-direction:column;align-items:center;gap:8px}
+.qa-btn:hover{border-color:var(--pri);background:var(--pri-g)}
+.qa-btn i{font-size:1.3rem;color:var(--pri)}
+.qa-btn span{font-size:.78rem;font-weight:600}
+
+.breath-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - var(--topbar-h) - 40px);padding:20px;position:relative}
+.breath-patterns{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;justify-content:center}
+.bp-btn{padding:8px 18px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:.78rem;font-weight:600;transition:all .2s;font-family:inherit}
+.bp-btn.active{border-color:var(--pri);background:var(--pri-g);color:var(--pri)}
+.breath-circle-wrap{position:relative;width:220px;height:220px;margin-bottom:24px}
+.breath-glow{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.12),transparent 70%);opacity:0;transition:opacity 1.5s}
+.breath-glow.on{opacity:1}
+.breath-ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--pri);opacity:.2;transition:transform 4s ease-in-out,opacity .5s}
+.breath-circle{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(45,212,191,.25),rgba(45,212,191,.08));border:2px solid rgba(45,212,191,.3);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:transform 4s ease-in-out;box-shadow:inset 0 0 40px rgba(45,212,191,.1)}
+.breath-label{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;transition:opacity .5s}
+.breath-timer{font-size:.75rem;color:var(--muted);margin-top:4px}
+.breath-controls{display:flex;gap:12px;margin-top:16px}
+.breath-cycle-info{font-size:.78rem;color:var(--muted);margin-top:12px}
+
+.timer-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - var(--topbar-h) - 40px);padding:20px}
+.timer-ring-wrap{position:relative;width:240px;height:240px;margin-bottom:28px}
+.timer-ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer-ring-bg{fill:none;stroke:var(--card2);stroke-width:6}
+.timer-ring-fg{fill:none;stroke:var(--pri);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.timer-display{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer-time{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;letter-spacing:2px}
+.timer-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.timer-dur{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;justify-content:center}
+.dur-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:.82rem;font-weight:600;transition:all .2s;font-family:inherit}
+.dur-btn.active{border-color:var(--pri);background:var(--pri-g);color:var(--pri)}
+.timer-sounds{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;justify-content:center}
+.ts-btn{padding:6px 14px;border-radius:16px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:.72rem;font-weight:500;transition:all .2s;font-family:inherit;display:flex;align-items:center;gap:5px}
+.ts-btn.active{border-color:var(--acc);background:rgba(245,158,11,.1);color:var(--acc)}
+.ts-btn .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.timer-controls{display:flex;gap:14px;margin-top:8px}
+
+.sound-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.sound-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.sound-card:hover{border-color:var(--pri)}
+.sound-card.playing{border-color:var(--acc);background:rgba(245,158,11,.05)}
+.sound-card .sc-icon{font-size:1.8rem;margin-bottom:10px}
+.sound-card .sc-name{font-size:.85rem;font-weight:600;margin-bottom:4px}
+.sound-card .sc-desc{font-size:.7rem;color:var(--muted)}
+.sound-card .sc-vol{margin-top:12px}
+.sound-card .sc-vol input[type=range]{width:100%;accent-color:var(--acc);height:4px}
+.sound-wave{display:flex;gap:2px;align-items:center;justify-content:center;height:20px;margin-top:8px;opacity:0;transition:opacity .3s}
+.sound-card.playing .sound-wave{opacity:1}
+.sound-wave span{width:3px;background:var(--acc);border-radius:2px;animation:sw .8s infinite ease-in-out}
+.sound-wave span:nth-child(odd){animation-duration:.6s}
+.sound-wave span:nth-child(3n){animation-duration:1s}
+@keyframes sw{0%,100%{height:4px}50%{height:16px}}
+
+.session-player{position:fixed;inset:0;z-index:200;background:var(--bg);display:none;flex-direction:column;transition:opacity .5s}
+.session-player.open{display:flex}
+.sp-header{padding:16px 20px;display:flex;align-items:center;gap:12px}
+.sp-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s}
+.sp-close:hover{background:var(--pri);color:#fff;border-color:var(--pri)}
+.sp-info h4{font-size:.95rem;font-weight:700}.sp-info small{color:var(--muted);font-size:.72rem}
+.sp-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center;position:relative}
+.sp-text{font-family:'Cormorant Garamond',serif;font-size:1.4rem;line-height:1.8;max-width:500px;opacity:0;transition:opacity 1s;min-height:80px}
+.sp-text.visible{opacity:1}
+.sp-timer-ring{margin:28px 0;position:relative}
+.sp-timer-ring svg{width:140px;height:140px;transform:rotate(-90deg)}
+.sp-timer-ring .tr-bg{stroke:var(--card2);stroke-width:4}
+.sp-timer-ring .tr-fg{stroke:var(--pri);stroke-width:4;stroke-linecap:round}
+.sp-timer-val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700}
+.sp-bg-sounds{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.sp-snd-btn{padding:6px 14px;border-radius:16px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:.72rem;font-weight:500;transition:all .2s;font-family:inherit}
+.sp-snd-btn.active{border-color:var(--acc);color:var(--acc);background:rgba(245,158,11,.08)}
+.sp-controls{padding:20px;display:flex;align-items:center;justify-content:center;gap:16px}
+.sp-play{width:56px;height:56px;border-radius:50%;border:2px solid var(--pri);background:transparent;color:var(--pri);cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.sp-play:hover{background:var(--pri);color:#fff}
+
+.session-done{position:fixed;inset:0;z-index:300;background:rgba(8,15,26,.95);display:none;align-items:center;justify-content:center;flex-direction:column}
+.session-done.show{display:flex}
+.sd-icon{font-size:3rem;margin-bottom:16px;animation:sdFloat 2s ease-in-out infinite}
+@keyframes sdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sd-title{font-family:'Cormorant Garamond',serif;font-size:2rem;margin-bottom:6px}
+.sd-stats{display:flex;gap:24px;margin:16px 0 20px}
+.sd-stat{text-align:center}.sd-stat .v{font-size:1.4rem;font-weight:800;color:var(--pri)}.sd-stat .l{font-size:.68rem;color:var(--muted)}
+.sd-mood{display:flex;gap:14px;margin-bottom:20px}
+.sd-mood .mood-opt{width:48px;height:48px;font-size:1.2rem}
+.sd-journal{width:100%;max-width:400px;margin-bottom:16px}
+.sd-journal textarea{width:100%;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;background:var(--card);color:var(--text);font-family:inherit;font-size:.85rem;resize:none;min-height:70px}
+.sd-journal textarea:focus{outline:none;border-color:var(--pri)}
+
+.prog-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:20px}
+.cal-heatmap{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}
+.cal-day{width:16px;height:16px;border-radius:3px;background:var(--card2);transition:background .3s}
+.cal-day.l1{background:rgba(45,212,191,.2)}.cal-day.l2{background:rgba(45,212,191,.4)}.cal-day.l3{background:rgba(45,212,191,.6)}.cal-day.l4{background:rgba(45,212,191,.85)}
+.badge-grid{display:flex;flex-wrap:wrap;gap:12px}
+.badge-i{width:54px;height:54px;border-radius:50%;background:var(--card2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all .3s;position:relative;cursor:default}
+.badge-i.earned{border-color:var(--acc);background:rgba(245,158,11,.1);box-shadow:0 0 12px rgba(245,158,11,.15)}
+.badge-i.locked{opacity:.3;filter:grayscale(1)}
+.badge-i .b-tip{position:absolute;bottom:115%;left:50%;transform:translateX(-50%);background:var(--card2);color:var(--text);padding:4px 10px;border-radius:6px;font-size:.65rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.badge-i:hover .b-tip{opacity:1}
+
+.journal-entry{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px;transition:transform .2s}
+.journal-entry:hover{transform:translateY(-1px)}
+.je-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.je-mood{font-size:1.1rem}.je-date{font-size:.7rem;color:var(--muted)}
+.je-text{font-size:.85rem;line-height:1.6;color:var(--text)}
+.je-empty{text-align:center;padding:40px;color:var(--muted);font-size:.88rem}
+
+/* ===== SETTINGS ===== */
+.set-sec{margin-bottom:28px}
+.set-sec h4{font-size:.95rem;font-weight:700;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border)}
+.set-row:last-child{border-bottom:none}
+.set-lbl{font-size:.85rem}.set-lbl small{display:block;color:var(--muted);font-size:.72rem}
+.toggle{width:44px;height:24px;border-radius:12px;background:var(--card2);border:1px solid var(--border);cursor:pointer;position:relative;transition:background .3s;flex-shrink:0}
+.toggle.on{background:var(--pri);border-color:var(--pri)}
+.toggle::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform .3s}
+.toggle.on::after{transform:translateX(20px)}
+
+/* ===== DEVELOPER CARD ===== */
+.dev-card{background:linear-gradient(135deg,rgba(45,212,191,.06),rgba(167,139,250,.06));border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center;position:relative;overflow:hidden}
+.dev-card::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.08),transparent 70%);pointer-events:none}
+.dev-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--violet));margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;font-weight:800;border:3px solid rgba(45,212,191,.3);box-shadow:0 0 24px rgba(45,212,191,.15)}
+.dev-name{font-size:1.15rem;font-weight:700;margin-bottom:2px}
+.dev-role{font-size:.78rem;color:var(--pri);font-weight:600;margin-bottom:12px}
+.dev-bio{font-size:.82rem;color:var(--muted);line-height:1.6;max-width:400px;margin:0 auto 16px}
+.dev-skills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.dev-skill{padding:4px 12px;border-radius:12px;background:var(--card2);font-size:.68rem;font-weight:600;color:var(--text);border:1px solid var(--border)}
+.dev-socials{display:flex;gap:10px;justify-content:center}
+.dev-soc{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;color:var(--muted);font-size:.9rem}
+.dev-soc:hover{border-color:var(--pri);color:var(--pri);background:var(--pri-g)}
+
+/* ===== FEEDBACK ===== */
+.fb-stars{display:flex;gap:6px;margin-bottom:14px;justify-content:center}
+.fb-star{font-size:1.5rem;color:var(--card2);cursor:pointer;transition:color .2s,transform .2s}
+.fb-star:hover,.fb-star.active{color:var(--acc);transform:scale(1.15)}
+.fb-input,.fb-sel,.fb-ta{width:100%;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;background:var(--card2);color:var(--text);font-family:inherit;font-size:.85rem;transition:border-color .2s}
+.fb-input:focus,.fb-sel:focus,.fb-ta:focus{outline:none;border-color:var(--pri)}
+.fb-sel option{background:var(--card);color:var(--text)}
+.fb-ta{resize:vertical;min-height:80px}
+.fb-history{max-height:300px;overflow-y:auto;margin-top:16px}
+.fb-h-item{background:var(--card2);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;border:1px solid var(--border)}
+.fb-h-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.fb-h-type{font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--pri-g);color:var(--pri)}
+.fb-h-date{font-size:.68rem;color:var(--muted)}
+.fb-h-msg{font-size:.82rem;color:var(--text);line-height:1.5}
+.fb-h-stars{font-size:.72rem;color:var(--acc);margin-top:4px}
+.fb-empty{text-align:center;padding:20px;color:var(--muted);font-size:.82rem}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;align-items:flex-start;gap:14px;transition:transform .2s}
+.contact-card:hover{transform:translateY(-2px)}
+.contact-card i{font-size:1.2rem;margin-top:2px;width:20px;text-align:center;flex-shrink:0}
+.contact-card h6{font-size:.85rem;font-weight:700;margin-bottom:3px}
+.contact-card p{font-size:.78rem;color:var(--muted);margin:0}
+.contact-map{border-radius:var(--radius);overflow:hidden;height:160px;margin-top:14px;border:1px solid var(--border)}
+.contact-map iframe{width:100%;height:100%;border:none;filter:grayscale(.3) brightness(.85)}
+.contact-social-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.contact-soc-btn{padding:8px 18px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;font-size:.78rem;font-weight:600;transition:all .2s;display:flex;align-items:center;gap:6px;font-family:inherit}
+.contact-soc-btn:hover{border-color:var(--pri);color:var(--pri);background:var(--pri-g)}
+
+.toast-c{position:fixed;bottom:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:8px}
+.toast-m{padding:12px 18px;border-radius:var(--radius-sm);color:#fff;font-size:.82rem;font-weight:500;display:flex;align-items:center;gap:8px;animation:tIn .4s ease;min-width:240px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+@keyframes tIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+.toast-ok{background:linear-gradient(135deg,var(--pri),var(--pri-d))}
+.toast-err{background:linear-gradient(135deg,#ef4444,#f87171)}
+.toast-rwd{background:linear-gradient(135deg,var(--acc),var(--acc-l));color:#1e293b}
+
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);z-index:100;padding:4px 0 env(safe-area-inset-bottom,4px)}
+[data-theme="dark"] .bnav{background:rgba(15,26,46,.95);backdrop-filter:blur(20px)}
+.bnav-items{display:flex;justify-content:space-around}
+.bnav-i{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 6px;cursor:pointer;color:var(--muted);font-size:.6rem;border:none;background:none;font-family:inherit;transition:color .2s}
+.bnav-i i{font-size:1rem}.bnav-i.active{color:var(--pri)}
+.mob-menu{display:none}
+
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;width:2px;height:2px;background:var(--pri);border-radius:50%;opacity:0;animation:pFloat linear infinite}
+@keyframes pFloat{0%{opacity:0;transform:translateY(100vh) scale(0)}10%{opacity:.3}90%{opacity:.15}100%{opacity:0;transform:translateY(-10vh) scale(1)}}
+
+@media(max-width:992px){
+.sidebar{transform:translateX(-100%);z-index:200}.sidebar.open{transform:translateX(0)}
+.main{margin-left:0}.mob-menu{display:flex}.bnav{display:block}
+.page-wrap{padding:14px;padding-bottom:72px}.home-grid{grid-template-columns:1fr}
+}
+@media(max-width:576px){
+.session-grid{grid-template-columns:1fr 1fr}.sound-grid{grid-template-columns:1fr 1fr}
+.prog-stats{grid-template-columns:repeat(2,1fr)}.quick-actions{grid-template-columns:1fr 1fr}
+.breath-circle-wrap{width:180px;height:180px}.timer-ring-wrap{width:200px;height:200px}
+.contact-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<!-- SPLASH -->
+<div class="splash" id="splash">
+<div class="splash-lotus"><div class="glow"></div><svg viewBox="0 0 100 100"><path d="M50 10 C50 10,70 30,70 50 C70 65,60 75,50 80 C40 75,30 65,30 50 C30 30,50 10,50 10Z"/><path d="M50 10 C50 10,30 30,30 50 C30 65,40 75,50 80" opacity=".5"/><path d="M50 10 C50 10,70 30,70 50 C70 65,60 75,50 80" opacity=".5"/><line x1="50" y1="80" x2="50" y2="95"/><circle cx="50" cy="50" r="4" fill="var(--pri)" stroke="none"/></svg></div>
+<h1> S U K O O N </h1>
+<p>Meditation & Mindfulness</p>
+</div>
+
+<!-- ONBOARDING -->
+<div class="onboard hide" id="onboard">
+<div class="onboard-card">
+<div class="onboard-slides" id="obSlides">
+<div class="onboard-slide active"><div class="onboard-icon"><i class="fas fa-spa" style="color:var(--pri)"></i></div><h2>Find Your Calm</h2><p>Just 2 minutes of daily meditation can transform your stress into stillness and your restlessness into peace.</p></div>
+<div class="onboard-slide"><div class="onboard-icon"><i class="fas fa-wind" style="color:var(--acc)"></i></div><h2>Breathe With Purpose</h2><p>Guided breathing patterns backed by science — Box Breathing, 4-7-8, and more to calm your nervous system instantly.</p></div>
+<div class="onboard-slide"><div class="onboard-icon"><i class="fas fa-moon" style="color:var(--warm)"></i></div><h2>Sleep Better Tonight</h2><p>Ambient soundscapes, sleep meditations, and bedtime routines designed to help you fall asleep naturally.</p></div>
+</div>
+<div class="onboard-dots" id="obDots"><div class="onboard-dot active"></div><div class="onboard-dot"></div><div class="onboard-dot"></div></div>
+<div style="display:flex;gap:10px;justify-content:center">
+<button class="btn-g" onclick="skipOnboard()">Skip</button>
+<button class="btn-p" onclick="nextOnboard()" id="obNext">Next</button>
+</div>
+</div>
+</div>
+
+<!-- MOOD CHECK -->
+<div class="moodcheck hide" id="moodcheck">
+<div class="moodcheck-card">
+<h2>How are you feeling?</h2>
+<p>We'll suggest the perfect session for your mood</p>
+<div class="mood-options" id="moodOpts">
+<div class="mood-opt" data-mood="calm" onclick="selectMood(this)" tabindex="0" role="button" aria-label="Calm"><div>😌</div><div class="mood-opt-label">Calm</div></div>
+<div class="mood-opt" data-mood="happy" onclick="selectMood(this)" tabindex="0" role="button" aria-label="Happy"><div>😊</div><div class="mood-opt-label">Happy</div></div>
+<div class="mood-opt" data-mood="anxious" onclick="selectMood(this)" tabindex="0" role="button" aria-label="Anxious"><div>😰</div><div class="mood-opt-label">Anxious</div></div>
+<div class="mood-opt" data-mood="sad" onclick="selectMood(this)" tabindex="0" role="button" aria-label="Sad"><div>😢</div><div class="mood-opt-label">Sad</div></div>
+<div class="mood-opt" data-mood="tired" onclick="selectMood(this)" tabindex="0" role="button" aria-label="Tired"><div>😴</div><div class="mood-opt-label">Tired</div></div>
+<div class="mood-opt" data-mood="focused" onclick="selectMood(this)" tabindex="0" role="button" aria-label="Focused"><div>🎯</div><div class="mood-opt-label">Focused</div></div>
+</div>
+<button class="btn-p" onclick="confirmMood()" style="width:100%;opacity:.5;pointer-events:none" id="moodConfirm">Continue</button>
+</div>
+</div>
+
+<!-- SESSION PLAYER -->
+<div class="session-player" id="sessionPlayer" role="dialog" aria-label="Session Player">
+<div class="sp-header">
+<button class="sp-close" onclick="closeSessionPlayer()" aria-label="Close"><i class="fas fa-times"></i></button>
+<div class="sp-info"><h4 id="spTitle">Session</h4><small id="spSub"></small></div>
+</div>
+<div class="sp-body">
+<div class="sp-text" id="spText"></div>
+<div class="sp-timer-ring">
+<svg viewBox="0 0 140 140"><circle class="tr-bg" cx="70" cy="70" r="62"/><circle class="tr-fg" id="spRing" cx="70" cy="70" r="62" stroke-dasharray="389.56" stroke-dashoffset="0"/></svg>
+<div class="sp-timer-val" id="spTime">0:00</div>
+</div>
+<div class="sp-bg-sounds" id="spSounds"></div>
+</div>
+<div class="sp-controls"><button class="sp-play" id="spPlayBtn" onclick="toggleSessionPlay()" aria-label="Play"><i class="fas fa-play"></i></button></div>
+</div>
+
+<!-- SESSION COMPLETE -->
+<div class="session-done" id="sessionDone">
+<div class="sd-icon">🙏</div>
+<div class="sd-title serif">Namaste</div>
+<p style="color:var(--muted);font-size:.88rem;margin-bottom:4px">Session Complete</p>
+<div class="sd-stats"><div class="sd-stat"><div class="v" id="sdMin">0</div><div class="l">Minutes</div></div><div class="sd-stat"><div class="v" id="sdPts">0</div><div class="l">Points</div></div></div>
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">How do you feel now?</p>
+<div class="sd-mood" id="sdMood"></div>
+<div class="sd-journal"><textarea id="sdJournal" placeholder="Write about your experience..." rows="2"></textarea></div>
+<button class="btn-p" onclick="finishSessionDone()" style="padding:12px 36px">Done</button>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none">
+<nav class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+<div class="sidebar-brand"><i class="fas fa-spa"></i><span> S U K O O N </span></div>
+<div class="sidebar-nav" id="sideNav">
+<div class="nav-i active" data-p="home" onclick="go('home')"><i class="fas fa-home"></i><span data-t="nav_home">Home</span></div>
+<div class="nav-i" data-p="sessions" onclick="go('sessions')"><i class="fas fa-om"></i><span data-t="nav_sessions">Sessions</span></div>
+<div class="nav-i" data-p="breathe" onclick="go('breathe')"><i class="fas fa-wind"></i><span data-t="nav_breathe">Breathe</span></div>
+<div class="nav-i" data-p="timer" onclick="go('timer')"><i class="fas fa-hourglass-half"></i><span data-t="nav_timer">Timer</span></div>
+<div class="nav-i" data-p="sounds" onclick="go('sounds')"><i class="fas fa-headphones"></i><span data-t="nav_sounds">Sounds</span></div>
+<div class="nav-i" data-p="progress" onclick="go('progress')"><i class="fas fa-chart-line"></i><span data-t="nav_progress">Progress</span></div>
+<div class="nav-i" data-p="journal" onclick="go('journal')"><i class="fas fa-book"></i><span data-t="nav_journal">Journal</span></div>
+<div class="nav-i" data-p="settings" onclick="go('settings')"><i class="fas fa-cog"></i><span data-t="nav_settings">Settings</span></div>
+</div>
+</nav>
+
+<div class="main">
+<header class="topbar">
+<div class="topbar-left">
+<button class="tb-btn mob-menu" onclick="toggleSidebar()" aria-label="Menu"><i class="fas fa-bars"></i></button>
+<div class="greet"><span data-t="greet">Hello</span>, <strong id="tbName">Friend</strong></div>
+</div>
+<div class="topbar-right">
+<button class="tb-btn" onclick="toggleLang()" aria-label="Language" title="Language"><i class="fas fa-language"></i></button>
+<button class="tb-btn" onclick="toggleTheme()" aria-label="Theme" title="Theme"><i class="fas fa-moon" id="themeIco"></i></button>
+<button class="tb-btn" onclick="toggleSoundFx()" aria-label="Sound FX" title="Sound FX" id="sfxBtn"><i class="fas fa-volume-up" id="sfxIco"></i></button>
+</div>
+</header>
+
+<div class="page-wrap">
+
+<!-- HOME -->
+<section class="page active" id="pg-home">
+<div class="sect-h"><h2 data-t="h_welcome">Welcome to <span> S U K O O N </span></h2></div>
+<div class="home-grid">
+<div>
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px">
+<div class="stat-c"><div class="s-icon" style="color:var(--pri)"><i class="fas fa-clock"></i></div><div class="s-val" id="hMin">0</div><div class="s-lbl" data-t="minutes">Minutes</div></div>
+<div class="stat-c"><div class="s-icon" style="color:var(--acc)"><i class="fas fa-fire"></i></div><div class="s-val" id="hStreak">1</div><div class="s-lbl" data-t="streak">Day Streak</div></div>
+<div class="stat-c"><div class="s-icon" style="color:var(--warm)"><i class="fas fa-award"></i></div><div class="s-val" id="hBadges">0</div><div class="s-lbl" data-t="badges">Badges</div></div>
+<div class="stat-c"><div class="s-icon" style="color:var(--rose)"><i class="fas fa-star"></i></div><div class="s-val" id="hPts">0</div><div class="s-lbl" data-t="points">Points</div></div>
+</div>
+<div class="quote-c" style="margin-bottom:18px"><div class="qt" id="qText"></div><div class="qa" id="qAuth"></div></div>
+<div class="quick-actions">
+<div class="qa-btn" onclick="go('breathe')"><i class="fas fa-wind"></i><span data-t="qa_breathe">Breathing</span></div>
+<div class="qa-btn" onclick="go('timer')"><i class="fas fa-hourglass-half"></i><span data-t="qa_timer">Timer</span></div>
+<div class="qa-btn" onclick="go('sounds')"><i class="fas fa-headphones"></i><span data-t="qa_sounds">Sounds</span></div>
+<div class="qa-btn" onclick="go('journal')"><i class="fas fa-book"></i><span data-t="qa_journal">Journal</span></div>
+</div>
+</div>
+<div>
+<h5 style="font-size:.9rem;font-weight:700;margin-bottom:12px" data-t="for_you">Recommended For You</h5>
+<div class="session-grid" id="homeRec"></div>
+</div>
+</div>
+</section>
+
+<!-- SESSIONS -->
+<section class="page" id="pg-sessions">
+<div class="sect-h"><h2 data-t="h_sessions">Guided <span>Sessions</span></h2></div>
+<div id="sesCategories"></div>
+</section>
+
+<!-- BREATHE -->
+<section class="page" id="pg-breathe">
+<div class="breath-screen">
+<div class="breath-patterns" id="breathPats">
+<button class="bp-btn active" data-pat="box" onclick="setBreathPattern('box')">Box Breathing</button>
+<button class="bp-btn" data-pat="478" onclick="setBreathPattern('478')">4-7-8 Technique</button>
+<button class="bp-btn" data-pat="deep" onclick="setBreathPattern('deep')">Deep Breathing</button>
+</div>
+<div class="breath-circle-wrap">
+<div class="breath-glow" id="breathGlow"></div>
+<div class="breath-ring" id="breathRing"></div>
+<div class="breath-circle" id="breathCircle">
+<div class="breath-label" id="breathLabel">Tap Start</div>
+<div class="breath-timer" id="breathTimer"></div>
+</div>
+</div>
+<div class="breath-controls">
+<button class="btn-p" id="breathStartBtn" onclick="toggleBreathing()"><i class="fas fa-play me-2"></i>Start</button>
+<button class="btn-g" onclick="resetBreathing()"><i class="fas fa-redo me-2"></i>Reset</button>
+</div>
+<div class="breath-cycle-info" id="breathCycleInfo"></div>
+</div>
+</section>
+
+<!-- TIMER -->
+<section class="page" id="pg-timer">
+<div class="timer-screen">
+<div class="timer-dur" id="timerDur">
+<button class="dur-btn" data-d="1" onclick="setTimerDur(1)">1</button>
+<button class="dur-btn" data-d="3" onclick="setTimerDur(3)">3</button>
+<button class="dur-btn" data-d="5" onclick="setTimerDur(5)">5</button>
+<button class="dur-btn active" data-d="10" onclick="setTimerDur(10)">10</button>
+<button class="dur-btn" data-d="15" onclick="setTimerDur(15)">15</button>
+<button class="dur-btn" data-d="20" onclick="setTimerDur(20)">20</button>
+<button class="dur-btn" data-d="30" onclick="setTimerDur(30)">30</button>
+<button class="dur-btn" data-d="45" onclick="setTimerDur(45)">45</button>
+<button class="dur-btn" data-d="60" onclick="setTimerDur(60)">60</button>
+</div>
+<div class="timer-ring-wrap" style="position:relative">
+<svg viewBox="0 0 240 240"><circle class="timer-ring-bg" cx="120" cy="120" r="108"/><circle class="timer-ring-fg" id="tmRing" cx="120" cy="120" r="108" stroke-dasharray="678.58" stroke-dashoffset="0"/></svg>
+<div class="timer-display"><div class="timer-time" id="tmTime">10:00</div><div class="timer-label" id="tmLabel" data-t="tap_start">Tap Start</div></div>
+</div>
+<div class="timer-sounds" id="tmSounds"></div>
+<div class="timer-controls">
+<button class="btn-p" id="tmStartBtn" onclick="toggleTimer()"><i class="fas fa-play me-2"></i>Start</button>
+<button class="btn-g" onclick="resetTimer()"><i class="fas fa-redo me-2"></i>Reset</button>
+</div>
+</div>
+</section>
+
+<!-- SOUNDS -->
+<section class="page" id="pg-sounds">
+<div class="sect-h"><h2 data-t="h_sounds">Ambient <span>Sounds</span></h2></div>
+<div class="sound-grid" id="soundGrid"></div>
+</section>
+
+<!-- PROGRESS -->
+<section class="page" id="pg-progress">
+<div class="sect-h"><h2 data-t="h_progress">Your <span>Progress</span></h2></div>
+<div class="prog-stats" id="progStats"></div>
+<div class="g-card" style="margin-bottom:18px">
+<h5 style="font-size:.9rem;font-weight:700;margin-bottom:12px" data-t="last_30">Last 30 Days</h5>
+<div class="cal-heatmap" id="calHeat"></div>
+</div>
+<div class="g-card">
+<h5 style="font-size:.9rem;font-weight:700;margin-bottom:14px" data-t="your_badges">Your Badges</h5>
+<div class="badge-grid" id="badgeGrid"></div>
+</div>
+</section>
+
+<!-- JOURNAL -->
+<section class="page" id="pg-journal">
+<div class="sect-h"><h2 data-t="h_journal">Meditation <span>Journal</span></h2></div>
+<div class="g-card" style="margin-bottom:18px">
+<textarea class="fb-ta" id="jInput" rows="3" placeholder="How was your meditation today?"></textarea>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn-p" onclick="addJournal()"><i class="fas fa-plus me-1"></i>Add Entry</button></div>
+</div>
+<div id="journalList"></div>
+</section>
+
+<!-- ===== SETTINGS (with Developer, Feedback, Contact) ===== -->
+<section class="page" id="pg-settings">
+<div class="sect-h"><h2 data-t="h_settings"><span>Settings</span></h2></div>
+
+<!-- DEVELOPER SECTION -->
+<div class="dev-card set-sec" style="margin-bottom:28px">
+<h4 style="margin-bottom:16px;border:none;padding:0"><i class="fas fa-code me-2" style="color:var(--violet)"></i><span data-t="dev_title">About the Developer</span></h4>
+<div class="dev-avatar" id="devAvatar">R</div>
+<div class="dev-name" id="devName">Ram Prakash Prajapati</div>
+<div class="dev-role" id="devRole">Frontend Developer & UI Designer</div>
+<p class="dev-bio" id="devBio">Passionate about creating meaningful digital experiences that promote well-being and mindfulness. Building  S U K O O N  to make meditation accessible to everyone, everywhere — for free.</p>
+<div class="dev-skills" id="devSkills">
+<span class="dev-skill">HTML5</span>
+<span class="dev-skill">CSS3</span>
+<span class="dev-skill">JavaScript</span>
+<span class="dev-skill">Bootstrap 5</span>
+<span class="dev-skill">Web Audio API</span>
+<span class="dev-skill">Responsive Design</span>
+<span class="dev-skill">UI/UX Design</span>
+<span class="dev-skill">Design Thinking</span>
+</div>
+<div class="dev-socials">
+<a href="https://github.com/@Ramprakashprajapati" target="_blank" rel="noopener" class="dev-soc" aria-label="GitHub"><i class="fab fa-github"></i></a>
+<a href="https://www.linkedin.com/in/ram-prakash-prajapati-a16201372?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="dev-soc" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+<a href="https://twitter.com/@RamPrak02631028" target="_blank" rel="noopener" class="dev-soc" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+<a href="mailto:developer@ S U K O O N .app" class="dev-soc" aria-label="Email"><i class="fas fa-envelope"></i></a>
+<a href="https://portfolio.example.com" target="_blank" rel="noopener" class="dev-soc" aria-label="Portfolio"><i class="fas fa-globe"></i></a>
+</div>
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+<p style="font-size:.72rem;color:var(--muted);margin:0"><i class="fas fa-laptop-code me-1"></i>Built with: HTML5, CSS3, JavaScript, Bootstrap 5, Web Audio API</p>
+<p style="font-size:.72rem;color:var(--muted);margin:4px 0 0"><i class="fas fa-graduation-cap me-1"></i>College Project — SDLC & Design Thinking Applied</p>
+</div>
+</div>
+
+<!-- FEEDBACK SECTION -->
+<div class="g-card set-sec">
+<h4><i class="fas fa-comment-dots me-2" style="color:var(--acc)"></i><span data-t="fb_title">Share Your Feedback</span></h4>
+<p style="font-size:.8rem;color:var(--muted);margin-bottom:16px" data-t="fb_desc">Your feedback helps us improve  S U K O O N  for everyone</p>
+<div class="fb-stars" id="fbStars">
+<span class="fb-star" data-v="1" onclick="setFbStar(1)">&#9734;</span>
+<span class="fb-star" data-v="2" onclick="setFbStar(2)">&#9734;</span>
+<span class="fb-star" data-v="3" onclick="setFbStar(3)">&#9734;</span>
+<span class="fb-star" data-v="4" onclick="setFbStar(4)">&#9734;</span>
+<span class="fb-star" data-v="5" onclick="setFbStar(5)">&#9734;</span>
+</div>
+<div style="margin-bottom:10px">
+<label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:4px" data-t="fb_name">Your Name</label>
+<input type="text" class="fb-input" id="fbName" placeholder="Enter your name" maxlength="40">
+</div>
+<div style="margin-bottom:10px">
+<label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:4px" data-t="fb_email">Email (optional)</label>
+<input type="email" class="fb-input" id="fbEmail" placeholder="your@email.com">
+</div>
+<div style="margin-bottom:10px">
+<label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:4px" data-t="fb_type">Feedback Type</label>
+<select class="fb-sel" id="fbType">
+<option value="suggestion">Suggestion</option>
+<option value="bug">Bug Report</option>
+<option value="love">Love It!</option>
+<option value="feature">Feature Request</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div style="margin-bottom:14px">
+<label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:4px" data-t="fb_msg">Your Message</label>
+<textarea class="fb-ta" id="fbMsg" rows="3" placeholder="Tell us what you think about  S U K O O N ..."></textarea>
+</div>
+<div style="display:flex;gap:8px;justify-content:space-between;align-items:center">
+<button class="btn-a" onclick="submitFeedback()"><i class="fas fa-paper-plane me-1"></i><span data-t="fb_submit">Submit Feedback</span></button>
+<button class="btn-g" onclick="clearFeedback()" style="padding:10px 16px;font-size:.8rem"><span data-t="fb_clear">Clear</span></button>
+</div>
+<!-- Feedback History -->
+<div class="fb-history" id="fbHistory"></div>
+</div>
+
+<!-- CONTACT SECTION -->
+<div class="g-card set-sec">
+<h4><i class="fas fa-address-card me-2" style="color:var(--pri)"></i><span data-t="ct_title">Contact Us</span></h4>
+<p style="font-size:.8rem;color:var(--muted);margin-bottom:16px" data-t="ct_desc">Have questions or want to collaborate? Reach out anytime</p>
+<div class="contact-grid">
+<div class="contact-card">
+<i class="fas fa-envelope" style="color:var(--pri)"></i>
+<div><h6>Email</h6><p>ramprakashprajapati8471@gmil.com</p><p style="font-size:.7rem;color:var(--pri);margin-top:2px">Reply within 24 hours</p></div>
+</div>
+<div class="contact-card">
+<i class="fas fa-phone" style="color:var(--acc)"></i>
+<div><h6>Phone</h6><p>+91 9621199161</p><p style="font-size:.7rem;color:var(--muted);margin-top:2px">Mon-Sat, 10AM-7PM IST</p></div>
+</div>
+<div class="contact-card">
+<i class="fas fa-map-marker-alt" style="color:var(--rose)"></i>
+<div><h6>Location</h6><p>India — Available Globally</p><p style="font-size:.7rem;color:var(--muted);margin-top:2px">Remote-first platform</p></div>
+</div>
+<div class="contact-card">
+<i class="fas fa-clock" style="color:var(--violet)"></i>
+<div><h6>Response Time</h6><p>Usually within 12 hours</p><p style="font-size:.7rem;color:var(--muted);margin-top:2px">Priority for bug reports</p></div>
+</div>
+</div>
+<!-- Social Links -->
+<div style="margin-top:16px">
+<h6 style="font-size:.85rem;font-weight:700;margin-bottom:10px" data-t="ct_social">Connect With Us</h6>
+<div class="contact-social-row">
+<a href="https://github.com/@Ramprakashprajapati" target="_blank" rel="noopener" class="contact-soc-btn">
+  <i class="fab fa-github"></i> GitHub
+</a>
+<a href="https://instagram.com/@RamPrajapati5529" target="_blank" rel="noopener" class="contact-soc-btn">
+  <i class="fab fa-instagram"></i> Instagram
+</a>
+<a href="https://twitter.com/@RamPrak02631028" target="_blank" rel="noopener" class="contact-soc-btn">
+  <i class="fab fa-x-twitter"></i> Twitter / X
+</a>
+<a href="https://youtube.com/@softwareengineerkasafar" target="_blank" rel="noopener" class="contact-soc-btn">
+  <i class="fab fa-youtube"></i> YouTube
+</a></div>
+</div>
+<!-- Map -->
+<div class="contact-map">
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=68.0%2C8.0%2C97.0%2C37.0&layer=mapnik" loading="lazy" title="India Map"></iframe>
+</div>
+</div>
+
+<!-- PROFILE SETTINGS -->
+<div class="g-card set-sec">
+<h4><i class="fas fa-user me-2" style="color:var(--pri)"></i><span data-t="set_profile">Profile</span></h4>
+<div class="set-row"><div class="set-lbl"><span data-t="set_name">Your Name</span></div><input type="text" id="setName" maxlength="20" style="width:160px;padding:7px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--card2);color:var(--text);font-family:inherit;font-size:.82rem"></div>
+<div style="margin-top:10px;text-align:right"><button class="btn-p" onclick="saveName()" style="padding:7px 18px;font-size:.8rem"><span data-t="save">Save</span></button></div>
+</div>
+<div class="g-card set-sec">
+<h4><i class="fas fa-palette me-2" style="color:var(--acc)"></i><span data-t="set_appear">Appearance</span></h4>
+<div class="set-row"><div class="set-lbl"><span data-t="set_dark">Dark Mode</span><small data-t="set_dark_d">Easier on eyes, ideal for meditation</small></div><div class="toggle on" id="themeTgl" onclick="toggleTheme()" role="switch" aria-checked="true" tabindex="0"></div></div>
+</div>
+<div class="g-card set-sec">
+<h4><i class="fas fa-language me-2" style="color:var(--warm)"></i><span data-t="set_lang">Language</span></h4>
+<div class="set-row"><div class="set-lbl"><span data-t="set_lang_d">Choose your preferred language</span></div><div style="display:flex;gap:6px"><button class="btn-p lang-b active" data-l="en" onclick="setLang('en')" style="padding:6px 14px;font-size:.78rem">English</button><button class="btn-g lang-b" data-l="hi" onclick="setLang('hi')" style="padding:6px 14px;font-size:.78rem">हिन्दी</button></div></div>
+</div>
+<div class="g-card set-sec">
+<h4><i class="fas fa-bell me-2" style="color:var(--rose)"></i><span data-t="set_remind">Reminder</span></h4>
+<div class="set-row"><div class="set-lbl"><span data-t="set_remind_d">Daily meditation reminder</span></div><input type="time" id="remindTime" value="07:00" style="padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--card2);color:var(--text);font-family:inherit;font-size:.82rem"></div>
+<div style="margin-top:10px;text-align:right"><button class="btn-p" onclick="setReminder()" style="padding:7px 18px;font-size:.8rem"><i class="fas fa-bell me-1"></i><span data-t="set_rem">Set Reminder</span></button></div>
+</div>
+<div class="g-card set-sec">
+<h4><i class="fas fa-download me-2" style="color:var(--pri)"></i><span data-t="set_data">Data</span></h4>
+<div class="set-row"><div class="set-lbl"><span data-t="set_export">Export your data as JSON</span></div><button class="btn-p" onclick="exportData()" style="padding:7px 18px;font-size:.8rem"><i class="fas fa-download me-1"></i>Export</button></div>
+<div class="set-row"><div class="set-lbl"><span data-t="set_reset_d">Delete all data permanently</span></div><button style="padding:7px 18px;font-size:.8rem;background:var(--rose);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;font-weight:600;font-family:inherit" onclick="resetAll()"><i class="fas fa-trash me-1"></i>Reset</button></div>
+</div>
+<div class="g-card set-sec">
+<h4><i class="fas fa-info-circle me-2" style="color:var(--muted)"></i><span data-t="set_about">About  S U K O O N </span></h4>
+<p style="font-size:.82rem;color:var(--muted);line-height:1.7;margin:0"> S U K O O N  is a free, open-source meditation platform built as a college project. All data stays on your device. No accounts, no tracking, no ads. This is not a replacement for professional therapy. If you're in crisis, please contact a helpline.</p>
+<p style="font-size:.75rem;color:var(--muted);margin:10px 0 0"><i class="fas fa-heart me-1" style="color:var(--rose)"></i>Made with care for the well-being of every user.</p>
+</div>
+</section>
+
+</div><!-- /page-wrap -->
+</div><!-- /main -->
+
+<nav class="bnav" id="bnav" aria-label="Mobile navigation">
+<div class="bnav-items">
+<button class="bnav-i active" data-p="home" onclick="go('home')"><i class="fas fa-home"></i><span data-t="nav_home">Home</span></button>
+<button class="bnav-i" data-p="sessions" onclick="go('sessions')"><i class="fas fa-om"></i><span data-t="nav_sessions">Sessions</span></button>
+<button class="bnav-i" data-p="breathe" onclick="go('breathe')"><i class="fas fa-wind"></i><span data-t="nav_breathe">Breathe</span></button>
+<button class="bnav-i" data-p="timer" onclick="go('timer')"><i class="fas fa-hourglass-half"></i><span data-t="nav_timer">Timer</span></button>
+<button class="bnav-i" data-p="sounds" onclick="go('sounds')"><i class="fas fa-headphones"></i><span data-t="nav_sounds">Sounds</span></button>
+</div>
+</nav>
+</div><!-- /app -->
+
+<div class="toast-c" id="toastC"></div>
+
+<script>
+/* ============================================================
+    S U K O O N  — COMPLETE SCRIPT
+   ============================================================ */
+
+// ===== I18N (with new keys) =====
+const T={
+en:{nav_home:'Home',nav_sessions:'Sessions',nav_breathe:'Breathe',nav_timer:'Timer',nav_sounds:'Sounds',nav_progress:'Progress',nav_journal:'Journal',nav_settings:'Settings',greet:'Hello',minutes:'Minutes',streak:'Day Streak',badges:'Badges',points:'Points',h_welcome:'Welcome to <span> S U K O O N </span>',for_you:'Recommended For You',qa_breathe:'Breathing',qa_timer:'Timer',qa_sounds:'Sounds',qa_journal:'Journal',h_sessions:'Guided <span>Sessions</span>',h_sounds:'Ambient <span>Sounds</span>',h_progress:'Your <span>Progress</span>',h_journal:'Meditation <span>Journal</span>',h_settings:'<span>Settings</span>',tap_start:'Tap Start',total_sessions:'Total Sessions',longest_streak:'Longest Streak',last_30:'Last 30 Days',your_badges:'Your Badges',set_profile:'Profile',set_name:'Your Name',save:'Save',set_appear:'Appearance',set_dark:'Dark Mode',set_dark_d:'Easier on eyes, ideal for meditation',set_lang:'Language',set_lang_d:'Choose your preferred language',set_remind:'Reminder',set_remind_d:'Daily meditation reminder',set_rem:'Set Reminder',set_data:'Data',set_export:'Export your data as JSON',set_reset_d:'Delete all data permanently',set_about:'About  S U K O O N ',no_entries:'No journal entries yet. Start meditating to create your first entry.',session_pts:'+15 points earned!',timer_pts:'+10 points earned!',breath_pts:'+5 points earned!',name_saved:'Name updated!',reminder_set:'Reminder set!',data_exported:'Data exported!',data_reset:'All data has been reset',journal_saved:'Journal entry saved!',min_label:'min',begin:'Begin',playing:'Playing',paused:'Paused',dev_title:'About the Developer',fb_title:'Share Your Feedback',fb_desc:'Your feedback helps us improve  S U K O O N  for everyone',fb_name:'Your Name',fb_email:'Email (optional)',fb_type:'Feedback Type',fb_msg:'Your Message',fb_submit:'Submit Feedback',fb_clear:'Clear',fb_ok:'Feedback submitted successfully! Thank you!',fb_err:'Please write at least 10 characters.',fb_history:'Previous Feedback',fb_empty:'No feedback submitted yet.',ct_title:'Contact Us',ct_desc:'Have questions or want to collaborate? Reach out anytime',ct_social:'Connect With Us'},
+hi:{nav_home:'होम',nav_sessions:'सत्र',nav_breathe:'सांस',nav_timer:'टाइमर',nav_sounds:'ध्वनियाँ',nav_progress:'प्रगति',nav_journal:'जर्नल',nav_settings:'सेटिंग्स',greet:'नमस्ते',minutes:'मिनट',streak:'दिन स्ट्रीक',badges:'बैज',points:'अंक',h_welcome:'<span> S U K O O N </span> में आपका स्वागत है',for_you:'आपके लिए चुनिंदा',qa_breathe:'सांस लें',qa_timer:'टाइमर',qa_sounds:'ध्वनियाँ',qa_journal:'जर्नल',h_sessions:'मार्गदर्शित <span>सत्र</span>',h_sounds:'प्राकृतिक <span>ध्वनियाँ</span>',h_progress:'आपकी <span>प्रगति</span>',h_journal:'ध्यान <span>जर्नल</span>',h_settings:'<span>सेटिंग्स</span>',tap_start:'शुरू करें',total_sessions:'कुल सत्र',longest_streak:'सबसे लंबी स्ट्रीक',last_30:'पिछले 30 दिन',your_badges:'आपके बैज',set_profile:'प्रोफ़ाइल',set_name:'आपका नाम',save:'सेव करें',set_appear:'दिखावट',set_dark:'डार्क मोड',set_dark_d:'आँखों के लिए आसान, ध्यान के लिए उत्तम',set_lang:'भाषा',set_lang_d:'अपनी पसंदीदा भाषा चुनें',set_remind:'रिमाइंडर',set_remind_d:'दैनिक ध्यान रिमाइंडर',set_rem:'रिमाइंडर सेट करें',set_data:'डेटा',set_export:'अपना डेटा JSON में एक्सपोर्ट करें',set_reset_d:'सारा डेटा स्थायी रूप से हटाएं',set_about:' S U K O O N  के बारे में',no_entries:'अभी कोई जर्नल एंट्री नहीं।',session_pts:'+15 अंक कमाए!',timer_pts:'+10 अंक कमाए!',breath_pts:'+5 अंक कमाए!',name_saved:'नाम अपडेट!',reminder_set:'रिमाइंडर सेट!',data_exported:'डेटा एक्सपोर्ट हुआ!',data_reset:'सारा डेटा रीसेट हो गया',journal_saved:'जर्नल एंट्री सेव हुई!',min_label:'मिनट',begin:'शुरू करें',playing:'चल रहा है',paused:'रुका हुआ',dev_title:'डेवलपर के बारे में',fb_title:'अपनी राय दें',fb_desc:'आपकी राय  S U K O O N  को बेहतर बनाने में मदद करती है',fb_name:'आपका नाम',fb_email:'ईमेल (वैकल्पिक)',fb_type:'फीडबैक प्रकार',fb_msg:'आपका संदेश',fb_submit:'फीडबैक भेजें',fb_clear:'साफ़ करें',fb_ok:'फीडबैक सफलतापूर्वक भेजा गया! धन्यवाद!',fb_err:'कृपया कम से कम 10 अक्षर लिखें।',fb_history:'पिछली फीडबैक',fb_empty:'अभी तक कोई फीडबैक नहीं।',ct_title:'संपर्क करें',ct_desc:'कोई सवाल है या सहयोग करना चाहते हैं? कभी भी संपर्क करें',ct_social:'हमसे जुड़ें'}
+};
+function t(k){return(T[App.lang]&&T[App.lang][k])||T.en[k]||k}
+function applyT(){document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');el.innerHTML=t(k)})}
+
+// ===== DATA =====
+const QUOTES=[
+{t:'"The mind is everything. What you think, you become."',a:'— Buddha'},
+{t:'"Meditation is not a way of making your mind quiet. It is a way of entering into the quiet that is already there."',a:'— Deepak Chopra'},
+{t:'"Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor."',a:'— Thich Nhat Hanh'},
+{t:'"The greatest weapon against stress is our ability to choose one thought over another."',a:'— William James'},
+{t:'"Quiet the mind, and the soul will speak."',a:'— Ma Jaya Sati Bhagavati'},
+{t:'"In today\'s rush, we all think too much, seek too much, want too much, and forget about the joy of just being."',a:'— Eckhart Tolle'},
+{t:'"Meditation practice isn\'t about trying to throw ourselves away and become something better. It\'s about befriending who we are already."',a:'— Pema Chödrön'},
+{t:'"The present moment is filled with joy and happiness. If you are attentive, you will see it."',a:'— Thich Nhat Hanh'}
+];
+
+const BADGES=[
+{id:'first_breath',icon:'🌬️',name:'First Breath',desc:'Completed first breathing exercise'},
+{id:'first_session',icon:'🧘',name:'First Session',desc:'Completed first guided session'},
+{id:'first_timer',icon:'⏱️',name:'Timer Starter',desc:'Used the meditation timer'},
+{id:'sound_explorer',icon:'🎧',name:'Sound Explorer',desc:'Played 3 different ambient sounds'},
+{id:'journal_writer',icon:'📝',name:'Journal Writer',desc:'Wrote first journal entry'},
+{id:'ten_minutes',icon:'🌟',name:'Ten Minutes',desc:'Meditated 10+ total minutes'},
+{id:'fifty_minutes',icon:'💫',name:'Dedicated',desc:'Meditated 50+ total minutes'},
+{id:'streak_3',icon:'🔥',name:'3-Day Streak',desc:'Meditated 3 days in a row'},
+{id:'streak_7',icon:'⚡',name:'Week Warrior',desc:'7-day meditation streak'},
+{id:'all_badges',icon:'👑',name:'Master',desc:'Earned all other badges'}
+];
+
+const BREATH_PATTERNS={
+box:{name:'Box Breathing',phases:[{l:'Breathe In',d:4},{l:'Hold',d:4},{l:'Breathe Out',d:4},{l:'Hold',d:4}]},
+'478':{name:'4-7-8 Technique',phases:[{l:'Breathe In',d:4},{l:'Hold',d:7},{l:'Breathe Out',d:8}]},
+deep:{name:'Deep Breathing',phases:[{l:'Breathe In',d:5},{l:'Breathe Out',d:5}]}
+};
+
+const SOUNDS=[
+{id:'rain',icon:'🌧️',name:'Rain',desc:'Gentle rainfall',type:'white',freq:7000,q:0.8},
+{id:'ocean',icon:'🌊',name:'Ocean Waves',desc:'Rolling waves',type:'brown',freq:400,q:0.5},
+{id:'wind',icon:'💨',name:'Wind',desc:'Soft breeze',type:'brown',freq:200,q:0.3},
+{id:'creek',icon:'💧',name:'Water Stream',desc:'Flowing water',type:'white',freq:3000,q:1.5},
+{id:'fire',icon:'🔥',name:'Fireplace',desc:'Crackling fire',type:'brown',freq:600,q:2},
+{id:'night',icon:'🦗',name:'Night',desc:'Crickets at night',type:'white',freq:12000,q:5}
+];
+
+const SESSIONS=[
+{id:'s1',cat:'calm',title:'Morning Clarity',dur:5,icon:'☀️',color:'#f59e0b',desc:'Start your day with a clear, focused mind.',script:["Find a comfortable seated position.","Gently close your eyes.","Take three deep breaths... in... and out.","Notice the stillness around you.","Set an intention for today.","Carry this calm energy forward.","Slowly open your eyes when ready."]},
+{id:'s2',cat:'sleep',title:'Deep Sleep Journey',dur:10,icon:'🌙',color:'#6366f1',desc:'Drift into peaceful, restorative sleep.',script:["Lie comfortably in bed.","Close your eyes softly.","Let your body sink into the mattress.","Release your shoulders... soften your jaw.","With each breath, feel heavier... more relaxed.","Let go of today's thoughts.","Imagine a gentle stream carrying worries away.","Your body knows how to rest... allow it.","Drift deeper with each exhale.","Sleep is coming... like a soft wave."]},
+{id:'s3',cat:'anxiety',title:'Anxiety Relief',dur:5,icon:'🍃',color:'#2dd4bf',desc:'Calm your nervous system with this grounding exercise.',script:["Notice where you feel tension right now.","Don't try to change it... just observe.","Take a slow breath in through your nose.","Hold for a moment... then release slowly.","Say silently: I am safe in this moment.","Feel your feet on the ground... you are anchored.","With each breath, the grip of anxiety loosens.","You are not your anxiety. You are so much more."]},
+{id:'s4',cat:'focus',title:'Focus Flow',dur:5,icon:'🎯',color:'#f97316',desc:'Sharpen your concentration and mental clarity.',script:["Sit upright with eyes slightly open, gaze downward.","Bring your attention to the tip of your nose.","Feel the cool air entering... warm air leaving.","When your mind wanders, gently return... no judgment.","Each return is a rep for your focus muscle.","Your mind is becoming sharper with each breath.","You are fully here, fully present, fully focused."]},
+{id:'s5',cat:'self',title:'Self Compassion',dur:7,icon:'❤️',color:'#fb7185',desc:'Cultivate kindness toward yourself.',script:["Place your hand over your heart.","Feel its warmth... your heartbeat.","Think of someone you love deeply.","Now, direct that same love toward yourself.","Say silently: May I be happy. May I be healthy.","May I be safe. May I live with ease.","You deserve compassion as much as anyone.","Breathe in kindness... breathe out judgment.","You are enough, exactly as you are right now."]},
+{id:'s6',cat:'calm',title:'Body Scan Relaxation',dur:8,icon:'🧘',color:'#14b8a6',desc:'Systematically release tension from your whole body.',script:["Bring attention to the top of your head.","Notice any tension... and let it soften.","Move to your forehead... your eyes... your jaw.","Soften each part as you go.","Shoulders... let them drop away from your ears.","Arms... hands... fingers... all relaxing.","Chest... belly... back... releasing, releasing.","Hips... thighs... knees... calves... feet.","Your entire body is relaxed and at peace."]},
+{id:'s7',cat:'sleep',title:'Rainy Night Sleep',dur:12,icon:'🌧️',color:'#475569',desc:'Fall asleep to the gentle rhythm of rain.',script:["Imagine you're in a cozy room.","Outside, rain falls gently on the window.","Each drop is a lullaby for your mind.","The sound wraps around you like a blanket.","Your thoughts become quieter... slower.","The rain is washing away the day.","There is nothing else to do... nowhere to be.","Just this sound... this warmth... this peace.","Let the rain carry you into deep sleep."]},
+{id:'s8',cat:'anxiety',title:'5-4-3-2-1 Grounding',dur:4,icon:'✋',color:'#06b6d4',desc:'Use your senses to ground yourself in the present.',script:["Name 5 things you can see around you.","Notice 4 things you can physically feel.","Listen for 3 distinct sounds.","Identify 2 things you can smell.","Notice 1 thing you can taste.","You are here. Right now. In this room.","This moment is real. You are safe.","Take a deep breath... and ground yourself."]}
+];
+
+const CATS=[
+{id:'calm',name:'Calm',nameHi:'शांत',icon:'🌿',color:'#14b8a6'},
+{id:'sleep',name:'Sleep',nameHi:'नींद',icon:'🌙',color:'#6366f1'},
+{id:'anxiety',name:'Anxiety Relief',nameHi:'चिंता राहत',icon:'🍃',color:'#2dd4bf'},
+{id:'focus',name:'Focus',nameHi:'ध्यान',icon:'🎯',color:'#f97316'},
+{id:'self',name:'Self Compassion',nameHi:'आत्म-करुणा',icon:'❤️',color:'#fb7185'}
+];
+const MOOD_REC={calm:['s1','s6'],happy:['s5'],anxious:['s3','s8'],sad:['s5'],tired:['s2','s7'],focused:['s4']};
+
+// ===== APP STATE =====
+let App={lang:'en',theme:'dark',sfxOn:true,name:'Friend',mood:null,totalMin:0,streak:1,longestStreak:1,sessions:[],journal:[],badges:[],soundsPlayed:new Set(),onboardDone:false,lastLogin:null,feedback:[],fbStar:0};
+const SK=' S U K O O N _data';
+function save(){try{localStorage.setItem(SK,JSON.stringify(App))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(SK));if(d){Object.assign(App,d);App.soundsPlayed=new Set(App.soundsPlayed||[]);App.feedback=App.feedback||[]}}catch(e){}}
+
+// ===== TOAST =====
+function toast(msg,type='ok'){const c=document.getElementById('toastC');const el=document.createElement('div');el.className='toast-m toast-'+type;const icons={ok:'fa-check-circle',err:'fa-exclamation-circle',rwd:'fa-star'};el.innerHTML=`<i class="fas ${icons[type]||icons.ok}"></i><span>${msg}</span>`;c.appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(30px)';el.style.transition='all .3s';setTimeout(()=>el.remove(),300)},3000)}
+
+// ===== AUDIO MODULE =====
+let audioCtx=null;let activeSounds={};
+function getAudioCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+function noiseBuffer(ctx,type,dur=2){const sr=ctx.sampleRate;const len=sr*dur;const buf=ctx.createBuffer(1,len,sr);const d=buf.getChannelData(0);let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;if(type==='brown'){d[i]=(last+(0.02*w))/1.02;last=d[i];d[i]*=3.5}else{d[i]=w}}return buf}
+function playSound(id,vol=0.3){const ctx=getAudioCtx();if(activeSounds[id])return;const def=SOUNDS.find(s=>s.id===id);if(!def)return;const buf=noiseBuffer(ctx,def.type);const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;const filt=ctx.createBiquadFilter();filt.type='bandpass';filt.frequency.value=def.freq;filt.Q.value=def.q;const gain=ctx.createGain();gain.gain.value=vol;src.connect(filt);filt.connect(gain);gain.connect(ctx.destination);src.start();activeSounds[id]={src,gain,filt};App.soundsPlayed.add(id);save();if(App.soundsPlayed.size>=3&&!App.badges.includes('sound_explorer')){App.badges.push('sound_explorer');save()}}
+function stopSound(id){if(!activeSounds[id])return;try{activeSounds[id].gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.5);setTimeout(()=>{try{activeSounds[id].src.stop()}catch(e){}},600)}catch(e){}delete activeSounds[id]}
+function setSoundVol(id,vol){if(activeSounds[id])activeSounds[id].gain.gain.value=vol}
+function stopAllSounds(){Object.keys(activeSounds).forEach(stopSound)}
+function playBell(){const ctx=getAudioCtx();[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=f;const g=ctx.createGain();g.gain.setValueAtTime(0.12/(i+1),ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+3);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+3)})}
+function playClick(){if(!App.sfxOn)return;try{const ctx=getAudioCtx();const o=ctx.createOscillator();o.type='sine';o.frequency.value=500;const g=ctx.createGain();g.gain.value=0.05;g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.08);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.08)}catch(e){}}
+function playReward(){if(!App.sfxOn)return;try{const ctx=getAudioCtx();[523,659,784].forEach((f,i)=>{setTimeout(()=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=f;const g=ctx.createGain();g.gain.value=0.08;g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.15);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.15)},i*100)})}catch(e){}}
+
+function createParticles(){const c=document.getElementById('particles');c.innerHTML='';for(let i=0;i<20;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDuration=(Math.random()*10+8)+'s';p.style.animationDelay=(Math.random()*10)+'s';p.style.width=p.style.height=(Math.random()*2+1)+'px';c.appendChild(p)}}
+
+// ===== NAVIGATION =====
+function go(page){playClick();document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('pg-'+page).classList.add('active');document.querySelectorAll('.nav-i').forEach(n=>n.classList.toggle('active',n.dataset.p===page));document.querySelectorAll('.bnav-i').forEach(n=>n.classList.toggle('active',n.dataset.p===page));document.getElementById('sidebar').classList.remove('open');if(page==='home')renderHome();if(page==='sessions')renderSessions();if(page==='sounds')renderSounds();if(page==='progress')renderProgress();if(page==='journal')renderJournal();if(page==='timer')renderTimerSounds();if(page==='settings'){renderSettings();renderFeedbackHistory()}}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('toggle')}
+
+// ===== THEME & LANGUAGE =====
+function toggleTheme(){App.theme=App.theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',App.theme);document.getElementById('themeIco').className=App.theme==='dark'?'fas fa-moon':'fas fa-sun';const tgl=document.getElementById('themeTgl');if(tgl){tgl.classList.toggle('on',App.theme==='dark');tgl.setAttribute('aria-checked',App.theme==='dark')}save()}
+function toggleSoundFx(){App.sfxOn=!App.sfxOn;document.getElementById('sfxIco').className=App.sfxOn?'fas fa-volume-up':'fas fa-volume-mute';save()}
+function toggleLang(){setLang(App.lang==='en'?'hi':'en')}
+function setLang(lang){App.lang=lang;document.querySelectorAll('.lang-b').forEach(b=>{b.className=b.dataset.l===lang?'btn-p lang-b active':'btn-g lang-b'});applyT();save();const ap=document.querySelector('.page.active');if(ap){go(ap.id.replace('pg-',''))}}
+
+// ===== ONBOARDING =====
+let obStep=0;
+function showOnboard(){document.getElementById('onboard').classList.remove('hide')}
+function nextOnboard(){playClick();obStep++;if(obStep>=3){document.getElementById('onboard').classList.add('hide');showMoodCheck();return}document.querySelectorAll('.onboard-slide').forEach((s,i)=>s.classList.toggle('active',i===obStep));document.querySelectorAll('.onboard-dot').forEach((d,i)=>d.classList.toggle('active',i===obStep));document.getElementById('obNext').textContent=obStep===2?'Finish':'Next'}
+function skipOnboard(){playClick();document.getElementById('onboard').classList.add('hide');showMoodCheck()}
+
+// ===== MOOD CHECK =====
+let selectedMood=null;
+function showMoodCheck(){document.getElementById('moodcheck').classList.remove('hide')}
+function selectMood(el){playClick();document.querySelectorAll('#moodOpts .mood-opt').forEach(m=>m.classList.remove('selected'));el.classList.add('selected');selectedMood=el.dataset.mood;const btn=document.getElementById('moodConfirm');btn.style.opacity='1';btn.style.pointerEvents='auto'}
+function confirmMood(){if(!selectedMood)return;playClick();App.mood=selectedMood;document.getElementById('moodcheck').classList.add('hide');App.onboardDone=true;save();showApp()}
+
+// ===== SHOW APP =====
+function showApp(){document.getElementById('app').style.display='block';document.getElementById('tbName').textContent=App.name;applyT();renderHome();createParticles();const today=new Date().toDateString();if(App.lastLogin&&App.lastLogin!==today){const last=new Date(App.lastLogin);const now=new Date();const diff=Math.floor((now-last)/(1000*60*60*24));if(diff===1){App.streak++;if(App.streak>App.longestStreak)App.longestStreak=App.streak}else if(diff>1){App.streak=1}if(App.streak>=3&&!App.badges.includes('streak_3'))App.badges.push('streak_3');if(App.streak>=7&&!App.badges.includes('streak_7'))App.badges.push('streak_7');const earned=BADGES.filter(b=>b.id!=='all_badges').every(b=>App.badges.includes(b.id));if(earned&&!App.badges.includes('all_badges'))App.badges.push('all_badges')}App.lastLogin=today;save()}
+
+function calcPoints(){let p=0;p+=App.totalMin*2;p+=App.streak*5;p+=App.sessions.length*15;p+=App.journal.length*10;p+=App.badges.length*20;return p}
+
+// ===== HOME =====
+function renderHome(){document.getElementById('hMin').textContent=App.totalMin;document.getElementById('hStreak').textContent=App.streak;document.getElementById('hBadges').textContent=App.badges.length;document.getElementById('hPts').textContent=calcPoints();const q=QUOTES[Math.floor(Math.random()*QUOTES.length)];document.getElementById('qText').textContent=q.t;document.getElementById('qAuth').textContent=q.a;const recIds=MOOD_REC[App.mood]||['s1','s3','s5'];document.getElementById('homeRec').innerHTML=recIds.map(id=>{const s=SESSIONS.find(x=>x.id===id);if(!s)return'';return`<div class="ses-card" onclick="openSession('${s.id}')"><div class="ses-img" style="background:linear-gradient(135deg,${s.color}22,${s.color}08)">${s.icon}<div class="ses-badge">${s.dur} ${t('min_label')}</div></div><div class="ses-body"><h5>${s.title}</h5><small>${s.desc.slice(0,40)}...</small></div></div>`}).join('')}
+
+// ===== SESSIONS =====
+function renderSessions(){let html='';CATS.forEach(cat=>{const sessions=SESSIONS.filter(s=>s.cat===cat.id);const catName=App.lang==='hi'?cat.nameHi:cat.name;html+=`<h5 style="font-size:.9rem;font-weight:700;margin:20px 0 12px;color:${cat.color}"><i class="${cat.icon} me-2"></i>${catName}</h5><div class="session-grid" style="margin-bottom:8px">`;sessions.forEach(s=>{html+=`<div class="ses-card" onclick="openSession('${s.id}')"><div class="ses-img" style="background:linear-gradient(135deg,${s.color}22,${s.color}08)">${s.icon}<div class="ses-badge">${s.dur} ${t('min_label')}</div></div><div class="ses-body"><h5>${s.title}</h5><small>${s.desc.slice(0,45)}...</small></div></div>`});html+=`</div>`});document.getElementById('sesCategories').innerHTML=html}
+
+// ===== SESSION PLAYER =====
+let spState={session:null,playing:false,timeLeft:0,totalTime:0,scriptIdx:0,scriptTimer:null,tickTimer:null,intervalTimer:null,bgSounds:new Set()};
+function openSession(id){const s=SESSIONS.find(x=>x.id===id);if(!s)return;playClick();spState={session:s,playing:false,timeLeft:s.dur*60,totalTime:s.dur*60,scriptIdx:0,scriptTimer:null,tickTimer:null,intervalTimer:null,bgSounds:new Set()};document.getElementById('spTitle').textContent=s.title;document.getElementById('spSub').textContent=s.dur+' '+t('min_label');document.getElementById('spText').textContent=s.script[0]||'';document.getElementById('spText').classList.add('visible');updateSpTime();document.getElementById('spSounds').innerHTML=SOUNDS.map(sn=>`<button class="sp-snd-btn" data-sid="${sn.id}" onclick="toggleSpSound('${sn.id}',this)"><span class="dot" style="background:${sn.icon==='🌧️'?'#60a5fa':sn.icon==='🌊'?'#38bdf8':sn.icon==='💨'?'#a3a3a3':sn.icon==='💧'?'#22d3ee':'#f97316'}"></span>${sn.name}</button>`).join('');if(s.cat==='sleep'){const rb=document.querySelector(`.sp-snd-btn[data-sid="rain"]`);if(rb)toggleSpSound('rain',rb)}document.getElementById('sessionPlayer').classList.add('open');document.getElementById('spPlayBtn').innerHTML='<i class="fas fa-play"></i>'}
+function toggleSpSound(id,btn){if(spState.bgSounds.has(id)){spState.bgSounds.delete(id);stopSound(id);btn.classList.remove('active')}else{spState.bgSounds.add(id);playSound(id,0.25);btn.classList.add('active')}}
+function toggleSessionPlay(){if(!spState.playing){spState.playing=true;document.getElementById('spPlayBtn').innerHTML='<i class="fas fa-pause"></i>';if('speechSynthesis' in window&&spState.session.script[spState.scriptIdx]){const u=new SpeechSynthesisUtterance(spState.session.script[spState.scriptIdx]);u.rate=0.85;u.pitch=0.9;u.volume=0.8;const voices=speechSynthesis.getVoices();if(App.lang==='hi'){const hv=voices.find(v=>v.lang.startsWith('hi'));if(hv)u.voice=hv}speechSynthesis.speak(u)}spState.scriptTimer=setInterval(()=>{spState.scriptIdx++;if(spState.scriptIdx>=spState.session.script.length)spState.scriptIdx=0;const txt=spState.session.script[spState.scriptIdx];const el=document.getElementById('spText');el.classList.remove('visible');setTimeout(()=>{el.textContent=txt;el.classList.add('visible');if('speechSynthesis' in window){speechSynthesis.cancel();const u2=new SpeechSynthesisUtterance(txt);u2.rate=0.85;u2.pitch=0.9;u2.volume=0.8;const voices=speechSynthesis.getVoices();if(App.lang==='hi'){const hv=voices.find(v=>v.lang.startsWith('hi'));if(hv)u2.voice=hv}speechSynthesis.speak(u2)}},1000)},15000);spState.tickTimer=setInterval(()=>{spState.timeLeft--;updateSpTime();if(spState.timeLeft<=0)completeSession()},1000)}else{spState.playing=false;document.getElementById('spPlayBtn').innerHTML='<i class="fas fa-play"></i>';clearInterval(spState.scriptTimer);clearInterval(spState.tickTimer);clearInterval(spState.intervalTimer);if('speechSynthesis' in window)speechSynthesis.cancel()}}
+function updateSpTime(){const m=Math.floor(spState.timeLeft/60);const s=spState.timeLeft%60;document.getElementById('spTime').textContent=m+':'+(s<10?'0':'')+s;const circ=2*Math.PI*62;document.getElementById('spRing').style.strokeDashoffset=circ*(1-spState.timeLeft/spState.totalTime)}
+function completeSession(){spState.playing=false;clearInterval(spState.scriptTimer);clearInterval(spState.tickTimer);clearInterval(spState.intervalTimer);if('speechSynthesis' in window)speechSynthesis.cancel();stopAllSounds();playBell();App.totalMin+=spState.session.dur;App.sessions.push({id:spState.session.id,date:new Date().toISOString(),dur:spState.session.dur});if(!App.badges.includes('first_session'))App.badges.push('first_session');if(App.totalMin>=10&&!App.badges.includes('ten_minutes'))App.badges.push('ten_minutes');if(App.totalMin>=50&&!App.badges.includes('fifty_minutes'))App.badges.push('fifty_minutes');const earned=BADGES.filter(b=>b.id!=='all_badges').every(b=>App.badges.includes(b.id));if(earned&&!App.badges.includes('all_badges'))App.badges.push('all_badges');save();document.getElementById('sessionPlayer').classList.remove('open');document.getElementById('sdMin').textContent=spState.session.dur;document.getElementById('sdPts').textContent='+15';document.getElementById('sdMood').innerHTML=['😌','😊','😰','😢','😴'].map(e=>`<div class="mood-opt" data-mood="${e}" onclick="selectSdMood(this)" tabindex="0" role="button">${e}</div>`).join('');document.getElementById('sdJournal').value='';document.getElementById('sessionDone').classList.add('show');setTimeout(()=>{toast(t('session_pts'),'rwd');playReward()},500)}
+let sdMoodVal=null;
+function selectSdMood(el){document.querySelectorAll('#sdMood .mood-opt').forEach(m=>m.classList.remove('selected'));el.classList.add('selected');sdMoodVal=el.dataset.mood}
+function finishSessionDone(){const entry=document.getElementById('sdJournal').value.trim();if(entry){App.journal.unshift({date:new Date().toISOString(),mood:sdMoodVal||'😌',text:entry});if(!App.badges.includes('journal_writer'))App.badges.push('journal_writer')}save();document.getElementById('sessionDone').classList.remove('show');sdMoodVal=null;go('home')}
+function closeSessionPlayer(){spState.playing=false;clearInterval(spState.scriptTimer);clearInterval(spState.tickTimer);clearInterval(spState.intervalTimer);if('speechSynthesis' in window)speechSynthesis.cancel();stopAllSounds();document.getElementById('sessionPlayer').classList.remove('open')}
+
+// ===== BREATHING =====
+let breathState={running:false,phase:0,elapsed:0,lastTs:0,cycles:0,raf:null,pattern:'box'};
+function setBreathPattern(pat){playClick();breathState.pattern=pat;document.querySelectorAll('.bp-btn').forEach(b=>b.classList.toggle('active',b.dataset.pat===pat));if(breathState.running)resetBreathing();document.getElementById('breathLabel').textContent='Tap Start'}
+function toggleBreathing(){if(!breathState.running){breathState.running=true;breathState.phase=0;breathState.elapsed=0;breathState.cycles=0;breathState.lastTs=0;document.getElementById('breathStartBtn').innerHTML='<i class="fas fa-pause me-2"></i>Pause';document.getElementById('breathGlow').classList.add('on');breathState.raf=requestAnimationFrame(breathTick)}else{breathState.running=false;document.getElementById('breathStartBtn').innerHTML='<i class="fas fa-play me-2"></i>Resume';cancelAnimationFrame(breathState.raf)}}
+function resetBreathing(){breathState.running=false;cancelAnimationFrame(breathState.raf);breathState.phase=0;breathState.elapsed=0;breathState.cycles=0;document.getElementById('breathCircle').style.transform='scale(1)';document.getElementById('breathRing').style.transform='scale(1)';document.getElementById('breathRing').style.opacity='.2';document.getElementById('breathGlow').classList.remove('on');document.getElementById('breathLabel').textContent='Tap Start';document.getElementById('breathTimer').textContent='';document.getElementById('breathStartBtn').innerHTML='<i class="fas fa-play me-2"></i>Start';document.getElementById('breathCycleInfo').textContent=''}
+function breathTick(ts){if(!breathState.running)return;if(!breathState.lastTs)breathState.lastTs=ts;const dt=(ts-breathState.lastTs)/1000;breathState.lastTs=ts;const pat=BREATH_PATTERNS[breathState.pattern];const phases=pat.phases;breathState.elapsed+=dt;if(breathState.elapsed>=phases[breathState.phase].d){breathState.elapsed=0;breathState.phase++;if(breathState.phase>=phases.length){breathState.phase=0;breathState.cycles++}}const p=breathState.phase;const e=breathState.elapsed;const d=phases[p].d;let scale=1;if(phases.length===4){if(p===0)scale=0.7+0.3*(e/d);else if(p===1)scale=1;else if(p===2)scale=1-0.3*(e/d);else scale=0.7}else if(breathState.pattern==='478'){if(p===0)scale=0.7+0.3*(e/d);else if(p===1)scale=1;else scale=1-0.3*(e/d)}else{if(p===0)scale=0.7+0.3*(e/d);else scale=1-0.3*(e/d)}document.getElementById('breathCircle').style.transform=`scale(${scale})`;document.getElementById('breathLabel').textContent=phases[p].l;const totalTime=phases.reduce((a,ph)=>a+ph.d,0);const cycleTime=breathState.cycles*totalTime+phases.slice(0,p).reduce((a,ph)=>a+ph.d,0)+e;const cm=Math.floor(cycleTime/60);const cs=Math.floor(cycleTime%60);document.getElementById('breathTimer').textContent=cm+':'+(cs<10?'0':'')+cs;document.getElementById('breathCycleInfo').textContent='Cycles: '+breathState.cycles+' | '+pat.name;document.getElementById('breathRing').style.transform=`scale(${0.8+0.2*scale})`;document.getElementById('breathRing').style.opacity=0.1+0.2*scale;breathState.raf=requestAnimationFrame(breathTick)}
+
+// ===== TIMER =====
+let tmState={running:false,timeLeft:600,total:600,interval:null,bgSounds:new Set()};
+function setTimerDur(min){playClick();if(tmState.running)return;tmState.timeLeft=min*60;tmState.total=min*60;document.querySelectorAll('.dur-btn').forEach(b=>b.classList.toggle('active',parseInt(b.dataset.d)===min));updateTmDisplay()}
+function renderTimerSounds(){document.getElementById('tmSounds').innerHTML=SOUNDS.map(s=>`<button class="ts-btn" data-sid="${s.id}" onclick="toggleTmSound('${s.id}',this)"><span class="dot"></span>${s.name}</button>`).join('')}
+function toggleTmSound(id,btn){if(tmState.bgSounds.has(id)){tmState.bgSounds.delete(id);stopSound(id);btn.classList.remove('active')}else{tmState.bgSounds.add(id);playSound(id,0.25);btn.classList.add('active')}}
+function toggleTimer(){if(!tmState.running){tmState.running=true;document.getElementById('tmStartBtn').innerHTML='<i class="fas fa-pause me-2"></i>Pause';document.getElementById('tmLabel').textContent=t('playing');tmState.interval=setInterval(()=>{tmState.timeLeft--;updateTmDisplay();if(tmState.timeLeft<=0)completeTimer()},1000)}else{tmState.running=false;clearInterval(tmState.interval);document.getElementById('tmStartBtn').innerHTML='<i class="fas fa-play me-2"></i>Resume';document.getElementById('tmLabel').textContent=t('paused')}}
+function resetTimer(){tmState.running=false;clearInterval(tmState.interval);stopAllSounds();tmState.bgSounds.clear();tmState.timeLeft=tmState.total||600;document.querySelectorAll('.ts-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tmStartBtn').innerHTML='<i class="fas fa-play me-2"></i>Start';document.getElementById('tmLabel').textContent=t('tap_start');updateTmDisplay()}
+function updateTmDisplay(){const m=Math.floor(tmState.timeLeft/60);const s=tmState.timeLeft%60;document.getElementById('tmTime').textContent=m+':'+(s<10?'0':'')+s;document.getElementById('tmRing').style.strokeDashoffset=2*Math.PI*108*(1-tmState.timeLeft/tmState.total)}
+function completeTimer(){tmState.running=false;clearInterval(tmState.interval);stopAllSounds();playBell();const dur=Math.round(tmState.total/60);App.totalMin+=dur;App.sessions.push({id:'timer',date:new Date().toISOString(),dur:dur});if(!App.badges.includes('first_timer'))App.badges.push('first_timer');if(App.totalMin>=10&&!App.badges.includes('ten_minutes'))App.badges.push('ten_minutes');if(App.totalMin>=50&&!App.badges.includes('fifty_minutes'))App.badges.push('fifty_minutes');save();document.getElementById('tmStartBtn').innerHTML='<i class="fas fa-play me-2"></i>Start';document.getElementById('tmLabel').textContent=t('tap_start');toast(t('timer_pts'),'rwd');playReward();setTimeout(()=>resetTimer(),1500)}
+
+// ===== SOUNDS PAGE =====
+let soundStates={};
+function renderSounds(){document.getElementById('soundGrid').innerHTML=SOUNDS.map(s=>{const active=!!soundStates[s.id];return`<div class="sound-card ${active?'playing':''}" id="sc_${s.id}"><div class="sc-icon">${s.icon}</div><div class="sc-name">${s.name}</div><div class="sc-desc">${s.desc}</div><div class="sound-wave">${Array(8).fill(0).map(()=>'<span></span>').join('')}</div><div class="sc-vol"><input type="range" min="0" max="100" value="${soundStates[s.id]?.vol||50}" oninput="setScVol('${s.id}',this.value)" aria-label="${s.name} volume"></div><div style="margin-top:10px"><button class="btn-p" style="padding:6px 20px;font-size:.78rem" onclick="toggleSoundCard('${s.id}')">${active?t('paused'):t('playing')}</button></div></div>`}).join('')}
+function toggleSoundCard(id){playClick();if(soundStates[id]){stopSound(id);delete soundStates[id]}else{const vol=(document.querySelector(`#sc_${id} .sc-vol input`)?.value||50)/100*0.5;playSound(id,vol);soundStates[id]={vol}}renderSounds()}
+function setScVol(id,val){const v=val/100*0.5;if(soundStates[id])soundStates[id].vol=v;setSoundVol(id,v)}
+
+// ===== PROGRESS =====
+function renderProgress(){const pts=calcPoints();document.getElementById('progStats').innerHTML=`<div class="stat-c"><div class="s-icon" style="color:var(--pri)"><i class="fas fa-clock"></i></div><div class="s-val">${App.totalMin}</div><div class="s-lbl">${t('minutes')}</div></div><div class="stat-c"><div class="s-icon" style="color:var(--acc)"><i class="fas fa-fire"></i></div><div class="s-val">${App.streak}</div><div class="s-lbl">${t('streak')}</div></div><div class="stat-c"><div class="s-icon" style="color:var(--warm)"><i class="fas fa-list"></i></div><div class="s-val">${App.sessions.length}</div><div class="s-lbl">${t('total_sessions')}</div></div><div class="stat-c"><div class="s-icon" style="color:var(--rose)"><i class="fas fa-trophy"></i></div><div class="s-val">${App.longestStreak}</div><div class="s-lbl">${t('longest_streak')}</div></div>`;const cal=document.getElementById('calHeat');cal.innerHTML='';const today=new Date();for(let i=29;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);const ds=d.toDateString();const daySessions=App.sessions.filter(s=>new Date(s.date).toDateString()===ds);const totalMin=daySessions.reduce((a,s)=>a+s.dur,0);let lvl='';if(totalMin>0)lvl='l1';if(totalMin>=5)lvl='l2';if(totalMin>=10)lvl='l3';if(totalMin>=20)lvl='l4';const div=document.createElement('div');div.className='cal-day '+lvl;div.title=d.toLocaleDateString()+': '+totalMin+' min';cal.appendChild(div)}document.getElementById('badgeGrid').innerHTML=BADGES.map(b=>{const earned=App.badges.includes(b.id);return`<div class="badge-i ${earned?'earned':'locked'}"><span>${b.icon}</span><div class="b-tip">${b.name}: ${b.desc}</div></div>`}).join('')}
+
+// ===== JOURNAL =====
+function renderJournal(){if(App.journal.length===0){document.getElementById('journalList').innerHTML=`<div class="je-empty"><i class="fas fa-book-open" style="font-size:2rem;display:block;margin-bottom:10px;opacity:.3"></i>${t('no_entries')}</div>`;return}document.getElementById('journalList').innerHTML=App.journal.slice(0,30).map(j=>{const d=new Date(j.date);const dateStr=d.toLocaleDateString(App.lang==='hi'?'hi-IN':'en-US',{month:'short',day:'numeric',year:'numeric'});return`<div class="journal-entry"><div class="je-head"><div class="je-mood">${j.mood||''}</div><div class="je-date">${dateStr}</div></div><div class="je-text">${j.text}</div></div>`}).join('')}
+function addJournal(){const input=document.getElementById('jInput');const txt=input.value.trim();if(!txt)return;App.journal.unshift({date:new Date().toISOString(),mood:App.mood||'😌',text:txt});if(!App.badges.includes('journal_writer'))App.badges.push('journal_writer');save();input.value='';renderJournal();toast(t('journal_saved'),'ok');playReward()}
+
+// ===== FEEDBACK =====
+let fbRating=0;
+function setFbStar(val){fbRating=val;playClick();document.querySelectorAll('.fb-star').forEach((s,i)=>{s.classList.toggle('active',i<val);s.innerHTML=i<val?'&#9733;':'&#9734;'})}
+function submitFeedback(){const name=document.getElementById('fbName').value.trim();const email=document.getElementById('fbEmail').value.trim();const type=document.getElementById('fbType').value;const msg=document.getElementById('fbMsg').value.trim();if(msg.length<10){toast(t('fb_err'),'err');return}const entry={id:'fb_'+Date.now(),name:name||'Anonymous',email:email||'',type,rating:fbRating,message:msg,date:new Date().toISOString()};App.feedback.unshift(entry);save();toast(t('fb_ok'),'ok');playReward();clearFeedback();renderFeedbackHistory()}
+function clearFeedback(){document.getElementById('fbName').value='';document.getElementById('fbEmail').value='';document.getElementById('fbType').value='suggestion';document.getElementById('fbMsg').value='';fbRating=0;document.querySelectorAll('.fb-star').forEach(s=>{s.classList.remove('active');s.innerHTML='&#9734;'})}
+function renderFeedbackHistory(){const container=document.getElementById('fbHistory');if(!App.feedback||App.feedback.length===0){container.innerHTML=`<div class="fb-empty"><i class="fas fa-comments" style="font-size:1.2rem;display:block;margin-bottom:6px;opacity:.3"></i>${t('fb_empty')}</div>`;return}const typeColors={suggestion:'var(--pri)',bug:'var(--rose)',love:'var(--acc)',feature:'var(--violet)',other:'var(--muted)'};const typeLabels={suggestion:'Suggestion',bug:'Bug Report',love:'Love It!',feature:'Feature Request',other:'Other'};container.innerHTML=`<h6 style="font-size:.85rem;font-weight:700;margin-bottom:10px;color:var(--muted)">${t('fb_history')} (${App.feedback.length})</h6>`+App.feedback.slice(0,10).map(f=>{const d=new Date(f.date);const dateStr=d.toLocaleDateString(App.lang==='hi'?'hi-IN':'en-US',{month:'short',day:'numeric',year:'numeric'});const stars='&#9733;'.repeat(f.rating)+'&#9734;'.repeat(5-f.rating);return`<div class="fb-h-item"><div class="fb-h-head"><span class="fb-h-type" style="background:${typeColors[f.type]||'var(--muted)'}20;color:${typeColors[f.type]||'var(--muted)'}">${typeLabels[f.type]||f.type}</span><span class="fb-h-date">${dateStr}</span></div><div class="fb-h-msg">${f.message}</div><div class="fb-h-stars">${f.name} &middot; ${stars}</div></div>`}).join('')}
+
+// ===== SETTINGS =====
+function renderSettings(){document.getElementById('setName').value=App.name;document.getElementById('themeTgl').classList.toggle('on',App.theme==='dark');document.getElementById('themeTgl').setAttribute('aria-checked',App.theme==='dark')}
+function saveName(){const n=document.getElementById('setName').value.trim();if(!n)return;App.name=n;save();document.getElementById('tbName').textContent=n;toast(t('name_saved'),'ok');playClick()}
+function setReminder(){const time=document.getElementById('remindTime').value;if(!time||!'Notification' in window)return;Notification.requestPermission().then(p=>{if(p==='granted'){toast(t('reminder_set'),'ok');playClick()}})}
+function exportData(){const blob=new Blob([JSON.stringify(App,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=' S U K O O N _data.json';a.click();toast(t('data_exported'),'ok');playClick()}
+function resetAll(){const existing=document.querySelector('.reset-confirm');if(existing){existing.remove();return}const div=document.createElement('div');div.className='reset-confirm';div.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center';div.innerHTML=`<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;max-width:360px;text-align:center"><h5 style="font-size:1rem;font-weight:700;margin-bottom:8px">Are you sure?</h5><p style="font-size:.82rem;color:var(--muted);margin-bottom:18px">This will permanently delete all your data including feedback and journal.</p><div style="display:flex;gap:8px;justify-content:center"><button class="btn-g" onclick="this.closest(\'.reset-confirm\').remove()" style="padding:8px 20px;font-size:.82rem">Cancel</button><button class="btn-p" onclick="confirmReset()" style="padding:8px 20px;font-size:.82rem;background:linear-gradient(135deg,#ef4444,#f87171)">Delete</button></div></div>`;document.body.appendChild(div)}
+function confirmReset(){document.querySelector('.reset-confirm')?.remove();localStorage.removeItem(SK);location.reload()}
+
+// ===== INIT =====
+function init(){load();document.documentElement.setAttribute('data-theme',App.theme);document.getElementById('themeIco').className=App.theme==='dark'?'fas fa-moon':'fas fa-sun';document.getElementById('sfxIco').className=App.sfxOn?'fas fa-volume-up':'fas fa-volume-mute';document.querySelectorAll('.lang-b').forEach(b=>b.classList.toggle('active',b.dataset.l===App.lang));setTimeout(()=>{document.getElementById('splash').classList.add('hide');if(!App.onboardDone){showOnboard()}else{showApp()}},3000);document.addEventListener('click',e=>{const sb=document.getElementById('sidebar');if(sb.classList.contains('open')&&!sb.contains(e.target)&&!e.target.closest('.mob-menu'))sb.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSessionPlayer();document.getElementById('sidebar').classList.remove('open')}});window.addEventListener('beforeunload',e=>{if(spState.playing||tmState.running){e.preventDefault();e.returnValue=''}});setInterval(()=>{if(breathState.cycles>=3&&!App.badges.includes('first_breath')){App.badges.push('first_breath');save();toast('Badge: First Breath','rwd');playReward()}},2000);if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
